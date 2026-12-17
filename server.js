@@ -251,4 +251,4 @@ app.listen(PORT, () => {
   ensureDb();
   console.log(`Server ${PORT} portda ishga tushdi`);
 });
-app.listen(PORT, '0.0.0.0', () => console.log('Server running'))
+
