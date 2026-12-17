@@ -166,8 +166,8 @@ app.post("/api/orders", async (req, res) => {
   }
 
   writeDb(db);
-  sendGroupMessage(formatUpdatedOrderMessage(order));
-  await sendGroupMessage(formatNewOrderMessage(orderData));
+  
+  await sendGroupMessage(formatUpdatedOrderMessage(order));
 
   res.status(201).json({ ok: true, order: orderData });
 });
