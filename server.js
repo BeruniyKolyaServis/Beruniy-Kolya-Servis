@@ -191,10 +191,17 @@ app.patch("/api/orders/:id", async (req, res) => {
 
   db.orders[idx] = updatedOrder;
   writeDb(db);
+   
+  if (updatedOrder.status === 'Ish tugatildi') {
+    const report =
+        `✅ BUYURTMA YOPILDI #\${updatedOrder.id}\n\n` +
+        `👤 Mijoz: \${updatedOrder.clientName || 'Kirilmagan'}\n` +
+        `📞 Tel: \${updatedOrder.phones ? updatedOrder.phones.join(', ') : 'Kirilmagan'}\n` +
+        `🛠 Qilingan ish: \${updatedOrder.workDone || 'Kirilmagan'}\n` +
+        `🖼 Rasmlar: \${(updatedOrder.photos && updatedOrder.photos.length > 0) ? updatedOrder.photos.map((url, i) => \`\${i+1}-rasm: \${url}\`).join('\\n') : 'Rasm yo\\'q'}`;
+    await sendGroupMessage(report);
+}
 
-  if (patch.status || patch.workDone || patch.price !== undefined || prevStatus !== updatedOrder.status) {
-    await sendGroupMessage(formatUpdatedOrderMessage(updatedOrder));
-  }
 
   res.json({ ok: true, order: updatedOrder });
 });
