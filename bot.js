@@ -14,5 +14,5 @@ const bot = new TelegramBot(BOT_TOKEN, { polling: true });
 bot.onText(/\/start/, async (msg) => {
   // Usta bazaga qo‘shiladi...
   //
-  Qolgan mantiq avvalgidek qoladi.
+
 });
