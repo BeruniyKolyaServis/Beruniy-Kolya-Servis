@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+Qotib qoldi-yu. Ha bo'ldi, bo'ldi. <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
@@ -1257,152 +1257,108 @@
       </div>
 
       <!-- TEZKOR PECHAT: FAQAT ADMIN PANELGA KO'RINADI -->
+      <div id="adminQuickPrinterBar" class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 space-y-2">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="printBeruniyReceipt('id')" class="w-full py-2 px-2.5 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shadow-sm transition">
+            🖨 BUYURTMA CHEKI
+          </button>
+          <button type="button" onclick="printBeruniyReceipt('tolov')" class="w-full py-2 px-2.5 rounded-xl bg-white hover:bg-blue-50 active:scale-95 text-[#1849B8] border border-blue-300 text-xs font-bold shadow-sm transition">
+            🖨 KAFOLAT TALON
+          </button>
+        </div>
 
-<!-- ID CHEK STRUKTURASI -->
-<div class="ks-ticket" id="idCheck">
-  <div class="ks-header">
-    <div class="ks-logo">KS</div>
-    <div class="ks-id-holder">
-      <span>ID:</span>
-      <input type="text" class="ks-input-line id-val" placeholder="..........................." />
-    </div>
-  </div>
+        <div class="flex items-center gap-1.5">
+          <input
+            id="quickIdPrintInput"
+            type="text"
+            inputmode="numeric"
+            oninput="syncQuickIdPrintMatch()"
+            placeholder="ID qidrib pechat (masalan: 109)..."
+            class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#1849B8]"
+          />
+          <select id="quickIdPrintFormat" class="bg-white border border-slate-300 rounded-xl px-2 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#1849B8] shrink-0">
+            <option value="80mm">80mm</option>
+            <option value="58mm">58mm</option>
+            <option value="A4">A4</option>
+          </select>
+          <button type="button" onclick="printOrderByIdSearch()" class="py-1.5 px-3 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shrink-0 transition">
+            Pechat
+          </button>
+        </div>
 
-  <div class="ks-row">
-    <span class="ks-icon">📅</span>
-    <span class="ks-label">SANA:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">🏷️</span>
-    <span class="ks-label">BREND:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">⚙️</span>
-    <span class="ks-label">MODEL:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">👤</span>
-    <span class="ks-label">F.I.O:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📞</span>
-    <span class="ks-label">TEL:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📞</span>
-    <span class="ks-label">TEL:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📍</span>
-    <span class="ks-label">ADRES:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-problem-block">
-    <div class="ks-row">
-      <span class="ks-icon">⚠️</span>
-      <span class="ks-label">MUAMMO:</span>
-      <span class="ks-line"></span>
-    </div>
-    <div class="ks-sub-line"></div>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">🔧</span>
-    <span class="ks-label">BOT ID:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row" style="border: none;">
-    <span class="ks-icon">♻️</span>
-    <span class="ks-label">ZAYAVKA ID:</span>
-    <input type="text" class="ks-input-line zayavka-id-val" readonly placeholder="..........................." />
-  </div>
-</div>
-<!-- KAFOLAT CHEK STRUKTURASI -->
-<div class="ks-ticket-warranty" id="warrantyCheck">
-  <div class="ks-header-warranty">
-    <div class="ks-logo">KS</div>
-    <div class="ks-title">GARANTIYA TALONI</div>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📅</span>
-    <span class="ks-label">SANA:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">🏷️</span>
-    <span class="ks-label">NARX:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📦</span>
-    <span class="ks-label">MODEL:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">👤</span>
-    <span class="ks-label">F.I.O:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📞</span>
-    <span class="ks-label">TEL:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📞</span>
-    <span class="ks-label">TEL:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-row">
-    <span class="ks-icon">📍</span>
-    <span class="ks-label">ADRES:</span>
-    <span class="ks-line"></span>
-  </div>
-
-  <div class="ks-problem-block">
-    <div class="ks-row">
-      <span class="ks-icon">⚠️</span>
-      <span class="ks-label">MUAMMO:</span>
-      <span class="ks-line"></span>
-    </div>
-    <div class="ks-sub-line"></div>
-  </div>
-
-  <div class="ks-footer-warranty">
-    <div class="ks-badge">🛡️</div>
-    <div class="ks-warranty-details">
-      <div class="ks-row" style="border: none;">
-        <span class="ks-label">GARANTIYA MUDDATI:</span>
-        <span class="ks-line"></span>
+        <div id="quickIdPrintStatus" class="text-[11px] text-slate-600 px-0.5 truncate">
+          Zayavka yozilgan sari Buyurtma chekiga avtomatik tushadi
+        </div>
       </div>
-      <div class="ks-row" style="border: none;">
-        <span class="ks-label">MUHRI:</span>
-        <span class="ks-line"></span>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label>
+          <input id="orderId" type="number" oninput="onNewOrderFieldInput()" placeholder="Masalan: 119" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mijoz F.I.O</label>
+          <input id="clientName" type="text" oninput="onNewOrderFieldInput()" placeholder="Ali Valiyev" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Klent tel raqam</label>
+          <input id="clientPhone" type="tel" oninput="onNewOrderFieldInput()" placeholder="+998 90 123 45 67" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Klent 2-tel nomer <span class="text-xs font-normal text-slate-400">(ixtiyoriy)</span></label>
+          <input id="clientPhone2" type="tel" oninput="onNewOrderFieldInput()" placeholder="+998 91 765 43 21" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Model / brend</label>
+          <input id="deviceModel" type="text" oninput="onNewOrderFieldInput()" placeholder="Elite / Premier / Samsung" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Adres</label>
+          <input id="clientAddress" type="text" oninput="onNewOrderFieldInput()" placeholder="Beruniy tumani..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        </div>
       </div>
-    </div>
-  </div>
-</div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Mahsulot muammosi</label>
+        <input id="deviceProblem" type="text" oninput="onNewOrderFieldInput()" placeholder="Masalan: Sovutmayapti yoki yoqilmayapti" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="masterSearchInput" class="block text-sm font-medium text-slate-700">Usta tanlash (qidiruv)</label>
+          <button type="button" onclick="openAddMasterModal()" class="text-xs font-semibold text-[#1849B8] hover:underline">+ Usta qo‘shish</button>
+        </div>
+
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input
+            id="masterSearchInput"
+            type="text"
+            onfocus="showMasterSearchDropdown()"
+            oninput="renderMasterSearchDropdown()"
+            placeholder="Usta ismi, tel yoki 'hamma' deb yozing..."
+            class="w-full border border-slate-300 rounded-xl pl-10 pr-8 py-2.5 text-sm bg-white focus:outline-none focus:border-[#1849B8]"
+          />
+          <button id="clearMasterSearchInput" type="button" onclick="clearSelectedMaster()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">✕</button>
+        </div>
+
+        <div id="selectedMasterChip" class="hidden items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-[#1849B8] rounded-xl px-3 py-2 text-xs font-semibold">
+          <span id="selectedMasterChipText"></span>
+          <button type="button" onclick="clearSelectedMaster()" class="text-slate-500 hover:text-red-600 font-bold">✕</button>
+        </div>
+
+        <div id="masterSearchResults" class="hidden border border-slate-200 rounded-xl bg-slate-50 divide-y divide-slate-200 max-h-48 overflow-y-auto"></div>
+      </div>
+
+      <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
+        Zayavka yuborish (Buyurtma chekiga yozish)
+      </button>
+    </section>
 
     <!-- 2. BUYURTMALAR QIDIRISH BO'LIMI -->
     <section id="sec2Body" class="hidden bg-white rounded-2xl p-4 lg:p-6 shadow-sm border border-blue-100 space-y-4">
@@ -1459,12 +1415,7 @@
         <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
       </div>
     </section>
-// ID o'zgarganda ZAYAVKA ID ni avto to'ldirish
-document.querySelector('#idCheck .id-val').addEventListener('input', function() {
-  const enteredId = this.value;
-  document.querySelector('#idCheck .zayavka-id-val').value = enteredId;
-});
-      
+
     <!-- 3. PRINTER BO'LIMI (FAQAT ADMIN PANELGA KO'RINADI) -->
     <section id="sec3Body" class="hidden bg-white rounded-2xl p-4 lg:p-6 shadow-sm border border-blue-100 space-y-4 lg:max-w-5xl lg:mx-auto">
       <div class="flex items-center justify-between gap-2.5 pb-2 border-b border-blue-50">
